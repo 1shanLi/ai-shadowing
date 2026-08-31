@@ -309,6 +309,12 @@ class IELTSShadowingApp {
       return;
     }
 
+    // Immediately show video player and load video
+    if (this.videoPlaceholder) this.videoPlaceholder.style.display = 'none';
+    if (this.videoIframeContainer) this.videoIframeContainer.style.display = 'block';
+    if (this.btnPlayPause) this.btnPlayPause.disabled = false;
+    this.player.loadVideo(videoId);
+
     // Show loading state on button
     const originalBtnHtml = this.btnLoadUrl.innerHTML;
     this.btnLoadUrl.disabled = true;
@@ -317,7 +323,7 @@ class IELTSShadowingApp {
       <span>Đang tạo Transcript...</span>
     `;
 
-    this.lessonTitleEl.textContent = "Đang tải và AI tạo phụ đề song ngữ...";
+    this.lessonTitleEl.textContent = `YouTube Video: ${videoId}`;
     this.lessonCategoryEl.textContent = "YouTube AI Import";
 
     try {
@@ -335,19 +341,11 @@ class IELTSShadowingApp {
 
         this.loadSampleLesson(customLesson);
       } else {
-        // Fallback: If no auto-transcript on YouTube, load video and open custom modal
-        this.player.loadVideo(videoId);
-        this.customYtInput.value = url;
-        this.customTitleInput.value = "Bài luyện YouTube (Tùy chỉnh)";
-        this.customModal.classList.add('active');
-        alert(data.message || "Video này không có sẵn phụ đề YouTube. Bạn có thể dán phụ đề hoặc dùng mẫu AI trong bảng dưới đây!");
+        alert(data.message || "Video này không có sẵn phụ đề tự động trên YouTube. Bạn vẫn có thể xem video bình thường!");
       }
     } catch (err) {
       console.error("Transcript fetch error:", err);
-      // Fallback
-      this.player.loadVideo(videoId);
-      this.customYtInput.value = url;
-      this.customModal.classList.add('active');
+      alert("Đã xảy ra lỗi khi tạo phụ đề song ngữ. Vui lòng kiểm tra lại kết nối mạng!");
     } finally {
       this.btnLoadUrl.disabled = false;
       this.btnLoadUrl.innerHTML = originalBtnHtml;
