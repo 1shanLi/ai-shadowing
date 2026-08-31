@@ -259,7 +259,10 @@ class IELTSShadowingApp {
 
   loadSampleLesson(lesson, saveToStorage = true) {
     this.currentLesson = lesson;
-    if (this.videoPlaceholder) this.videoPlaceholder.style.display = 'none';
+    if (this.videoPlaceholder) {
+      this.videoPlaceholder.style.display = 'none';
+      this.videoPlaceholder.classList.add('hidden');
+    }
     if (this.videoIframeContainer) this.videoIframeContainer.style.display = 'block';
     if (this.btnPlayPause) this.btnPlayPause.disabled = false;
 
@@ -310,7 +313,10 @@ class IELTSShadowingApp {
     }
 
     // Immediately show video player and load video
-    if (this.videoPlaceholder) this.videoPlaceholder.style.display = 'none';
+    if (this.videoPlaceholder) {
+      this.videoPlaceholder.style.display = 'none';
+      this.videoPlaceholder.classList.add('hidden');
+    }
     if (this.videoIframeContainer) this.videoIframeContainer.style.display = 'block';
     if (this.btnPlayPause) this.btnPlayPause.disabled = false;
     this.player.loadVideo(videoId);

@@ -335,6 +335,14 @@ body {
   text-align: center;
   padding: 2rem;
   z-index: 5;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.video-empty-placeholder.hidden {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
 
 .video-empty-placeholder .empty-icon {
