@@ -1,4 +1,4 @@
-youtube-transcript-api>=0.6.2
+youtube-transcript-api>=1.0.0
 gruut>=2.4.0
 gruut-lang-en>=2.0.1
 eng-to-ipa>=0.0.2
